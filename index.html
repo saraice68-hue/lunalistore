@@ -67,6 +67,7 @@ pre{white-space:pre-wrap;background:rgba(0,0,0,.4);border-radius:14px;padding:14
 <b>Vista previa del mensaje</b>
 <pre id="out">Completa los datos para generar la entrega.</pre>
 <button onclick="copiar()">📋 Copiar mensaje</button>
+<button onclick="limpiar()" style="background:#fff;color:#166534;border:2px solid #16a34a">🧹 Limpiar formulario</button>
 <p class="small" id="ok"></p>
 </div>
 </div>
@@ -76,7 +77,7 @@ const dispositivos={'Netflix Premium':'Máximo 5 dispositivos','Paramount+':'6 p
 const $=id=>document.getElementById(id);
 $('fecha').value=new Date().toISOString().slice(0,10);
 function fmt(d){return d.toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'})}
-function generar(){
+function generar(){$('perfil').disabled=$('tipo').value==='completa';
  let plat=$('plat').value.trim();
  let nombre=plataformas[plat.toLowerCase()]||plat||'{PLATAFORMA}';
  let [dias,dur]=$('dur').value.split('|');
@@ -122,6 +123,7 @@ Atendió: ${$('admin').value}`;
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',generar));
 generar();
+function limpiar(){document.querySelectorAll('input').forEach(i=>i.value='');document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);$('ok').textContent='';generar();}
 async function copiar(){await navigator.clipboard.writeText($('out').textContent);$('ok').textContent='✅ Mensaje copiado';}
 </script>
 </body>
